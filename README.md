@@ -1,41 +1,38 @@
 # tree-sitter-prolog
 
-![Main Build](https://travis-ci.com/Rukiza/tree-sitter-prolog.svg?branch=main)
+[![CI](https://github.com/grammar-grove/tree-sitter-prolog/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-prolog/actions/workflows/ci.yml)
 
-## How to use
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Prolog, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-To include in your project.
+## Origin
 
-> npm install --save tree-sitter-prolog
+Forked from [Rukiza/tree-sitter-prolog](https://github.com/Rukiza/tree-sitter-prolog) and detached from its fork
+network. Upstream changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the
+last synced commit.
 
-## How to run
+## Use
 
-* Clone git
-* Install dependencies
-  > npm install
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-  > npm install -g node-gyp
+## Develop
 
-* Build
-  > npm run build
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
-* Run
-  > tree-sitter generate
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
 
-  > tree-sitter parse examples/example1.pl
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
-  > tree-sitter test
+## License
 
-  > npm test
-
-## ToDo
-
-* Implement CHR parsing.
-* Better match ISO
-* Add floats
-* Add context to some operators e.g =.. is Var =.. List and is.
-
-## When using in Atom apps.
-
-Ensure that you have the latest version of tree-sitter-prolog as
-**"tree-sitter-cli": "^0.15.3"** is required.
+Upstream's work is under the [ISC License](LICENSE-ISC), with upstream's authorship retained; our changes are under
+the [MIT License](LICENSE).
